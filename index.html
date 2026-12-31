@@ -123,7 +123,6 @@ iframe{display:block;width:100%;border:0}.stage iframe,.shot iframe{position:abs
 .song:hover .disc{animation-play-state:paused}.song.spin .disc,.song.spin:hover .disc{animation-play-state:running}
 .knob{position:relative;flex:none;width:148px;height:148px;display:grid;place-items:center;border-radius:50%;touch-action:none;cursor:pointer}.knob>svg:first-child{position:absolute;inset:0;transform:rotate(135deg)}.knob circle{fill:none;stroke:color-mix(in srgb,var(--ink) 16%,transparent);stroke-width:2.500;stroke-linecap:round;stroke-dasharray:270 90}.knob #arc{stroke:var(--ink);stroke-dasharray:var(--v,162) 360}.knob .sign{position:absolute;width:44px;height:44px;padding:11px;border-radius:50%;background:#fff;fill:#0a0b0d;transition:opacity .25s}.song.spin .sign{opacity:0}.song.spin .knob:hover .sign,.song.spin .knob:focus-visible .sign{opacity:1}.song.spin .go,.song:not(.spin) .stop{display:none}.song.wait .sign{opacity:.5}
 .vol{display:flex;align-items:center;gap:8px;margin:10px 0 6px;color:var(--ink)}#vol{width:112px;height:24px;accent-color:var(--ink);cursor:pointer}.track a{font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.stage .bg{pointer-events:none;opacity:0;transition:opacity .6s}.stage .bg.on{opacity:1}
 
 /* Clientline page */
 .cs-lede{font-size:24px;line-height:36px;letter-spacing:-.018em;max-width:720px;margin-top:24px;text-wrap:pretty}
@@ -155,7 +154,7 @@ iframe{display:block;width:100%;border:0}.stage iframe,.shot iframe{position:abs
 <div class="reel" id="reel" role="group" aria-label="Motion work"></div>
 </div>
 <div class="wrap" id="product"><div class="bar"><h2>Product <span>2</span></h2></div>
-<div class="duo"><article class="clip on"><a class="stage" id="stage" href="https://streamable.com/6kklqj" target="_blank" rel="noopener" aria-label="Play the Clientline demo"></a>
+<div class="duo"><article class="clip on"><a class="stage" id="stage" href="https://drive.google.com/file/d/1H0qSOT4WV-cdZ9KQUTFSwEQwHTMH9IYN/view?usp=sharing" target="_blank" rel="noopener" aria-label="Play the Clientline demo"></a>
 <a class="txt" href="#clientline" aria-label="About Clientline, with the pitch slides"><div class="cap"><h3>Clientline</h3><span>2026</span><i>Figma</i></div><p class="note">BNP Paribas National Case Competition</p></a></article>
 <article class="clip on"><a class="stage full" id="vopsite" href="https://www.violet-op.com/" target="_blank" rel="noopener" aria-label="Visit the NYU Violet OP website (opens in a new tab)"></a>
 <a class="txt" href="#violet-op" aria-label="About the NYU Violet OP website"><div class="cap"><h3>NYU Violet OP</h3><span>2026</span><i>Website</i></div><p class="note">The home of NYU’s collegiate esports organization.</p></a></article></div>
@@ -187,7 +186,7 @@ iframe{display:block;width:100%;border:0}.stage iframe,.shot iframe{position:abs
 <h1 aria-label="Clientline"><span class="ln">Clientline</span></h1>
 <p class="cs-lede">Clientline helps senior bankers turn a change in the market into one useful, coordinated conversation with a client.</p>
 <dl class="cs-facts"><div><dt>Project</dt><dd>NYU PMC × BNP Paribas National Case Competition</dd></div><div><dt>Team</dt><dd>Team of three</dd></div><div><dt>My role</dt><dd>Product Designer</dd></div><div><dt>Year</dt><dd>Fall 2026</dd></div></dl>
-<a class="stage" id="demo" href="https://streamable.com/6kklqj" target="_blank" rel="noopener" aria-label="Play the Clientline demo"></a>
+<a class="stage" id="demo" href="https://drive.google.com/file/d/1H0qSOT4WV-cdZ9KQUTFSwEQwHTMH9IYN/view?usp=sharing" target="_blank" rel="noopener" aria-label="Play the Clientline demo"></a>
 <div class="cs-row"><h2>The product</h2><div><p>When something changes in the market, Clientline connects it to something the client has already told the bank. The banker sees the sources, why it matters now, and what still needs confirming.</p><p>From there, they pick the right specialist and review a brief that contains only what that person is allowed to receive.</p></div></div>
 <div class="cs-row"><h2>Who it’s for</h2><div><p>A senior banker who covers a few large multinationals. Several BNP Paribas teams work with each of those clients, from FX sales to trade finance, but there’s no shared view of the client.</p></div></div>
 <div class="cs-row"><h2>The context</h2><div><p>We built Clientline as a team of three for a national case competition run by NYU PMC and BNP Paribas. Our first idea was closer to a better Slack for bankers, where they tagged each document by team. We then made “Why now” the main feature, so the product starts with a reason to call the client.</p></div></div>
@@ -387,10 +386,9 @@ knob.addEventListener('pointermove',e=>{if(!g)return;if(!turned&&Math.hypot(e.cl
 for(const x of ['pointerup','pointercancel'])knob.addEventListener(x,()=>g=null);
 knob.onclick=()=>{if(turned){turned=false;return}toggle()};
 new MutationObserver(()=>{if(!song.closest('.qa').classList.contains('open')){want=false;if(ready)widget.pause()}}).observe(song.closest('.qa'),{attributes:true,attributeFilter:['class']})}
-// Clientline plays silently on a loop; clicking it brings up the sound and controls. The Motion videos open in place
+// Clientline shows its screens in turn; clicking them opens the Drive video in place (Drive links can't start by themselves)
 {const plain=e=>!(e.metaKey||e.ctrlKey||e.shiftKey);for(const st of [$('#stage'),$('#demo')]){
-if(!still)new IntersectionObserver((es,o)=>{if(es.at(-1).isIntersecting){o.disconnect();const f=document.createElement('iframe');f.className='bg';f.tabIndex=-1;f.title='Clientline demo preview';f.allow='autoplay';f.src='https://streamable.com/e/6kklqj?autoplay=1&muted=1&loop=1&nocontrols=1';f.onload=()=>setTimeout(()=>f.classList.add('on'),1200);st.append(f)}},{rootMargin:'100px'}).observe(st);
-st.addEventListener('click',e=>{if(!plain(e))return;e.preventDefault();const f=document.createElement('div');f.className='stage';f.innerHTML='<iframe title="Clientline demo" allow="autoplay; fullscreen" allowfullscreen src="https://streamable.com/e/6kklqj?autoplay=1&muted=0&loop=1"></iframe>';st.replaceWith(f);addEventListener('hashchange',()=>f.replaceWith(st),{once:true})});
+st.addEventListener('click',e=>{if(!plain(e))return;e.preventDefault();const f=document.createElement('div');f.className='stage';f.innerHTML=`<iframe title="Clientline demo" allow="autoplay; fullscreen" allowfullscreen src="${st.href.replace(/\/view.*/,'/preview')}"></iframe>`;st.replaceWith(f);addEventListener('hashchange',()=>f.replaceWith(st),{once:true})});
 }}
 // Any tile in Motion or Games with a YouTube link plays by itself, silently on a loop, once it is on screen.
 // Click a tile to focus it, click again for sound and controls. (Drive links can't start by themselves.)
