@@ -154,7 +154,7 @@ iframe{display:block;width:100%;border:0}.stage iframe,.shot iframe{position:abs
 <div class="reel" id="reel" role="group" aria-label="Motion work"></div>
 </div>
 <div class="wrap" id="product"><div class="bar"><h2>Product <span>3</span></h2></div>
-<div class="duo"><article class="clip on"><a class="stage" id="stage" href="https://drive.google.com/file/d/1H0qSOT4WV-cdZ9KQUTFSwEQwHTMH9IYN/view?usp=sharing" target="_blank" rel="noopener" aria-label="Play the Clientline demo"></a>
+<div class="duo"><article class="clip on"><a class="stage" id="stage" href="#clientline" aria-label="See the Clientline case study"></a>
 <a class="txt" href="#clientline" aria-label="About Clientline, with the pitch slides"><div class="cap"><h3>Clientline</h3><span>2026</span><i>Figma</i></div><p class="note">BNP Paribas National Case Competition</p></a></article>
 <article class="clip on"><a class="stage full" id="vopsite" href="https://www.violet-op.com/" target="_blank" rel="noopener" aria-label="Visit the NYU Violet OP website (opens in a new tab)"></a>
 <a class="txt" href="#violet-op" aria-label="About the NYU Violet OP website"><div class="cap"><h3>NYU Violet OP</h3><span>2026</span><i>Website</i></div><p class="note">The home of NYU’s collegiate esports organization.</p></a></article>
@@ -403,8 +403,8 @@ knob.addEventListener('pointermove',e=>{if(!g)return;if(!turned&&Math.hypot(e.cl
 for(const x of ['pointerup','pointercancel'])knob.addEventListener(x,()=>g=null);
 knob.onclick=()=>{if(turned){turned=false;return}toggle()};
 new MutationObserver(()=>{if(!song.closest('.qa').classList.contains('open')){want=false;if(ready)widget.pause()}}).observe(song.closest('.qa'),{attributes:true,attributeFilter:['class']})}
-// Clientline shows its screens in turn; clicking them opens the Drive video in place (Drive links can't start by themselves)
-{const plain=e=>!(e.metaKey||e.ctrlKey||e.shiftKey);for(const st of [$('#stage'),$('#demo')]){
+// On the Clientline page, clicking the screens opens the Drive video in place (Drive links can't start by themselves)
+{const plain=e=>!(e.metaKey||e.ctrlKey||e.shiftKey);{const st=$('#demo');
 st.addEventListener('click',e=>{if(!plain(e))return;e.preventDefault();const f=document.createElement('div');f.className='stage';f.innerHTML=`<iframe title="Clientline demo" allow="autoplay; fullscreen" allowfullscreen src="${st.href.replace(/\/view.*/,'/preview')}"></iframe>`;st.replaceWith(f);addEventListener('hashchange',()=>f.replaceWith(st),{once:true})});
 }}
 // Any tile in Motion or Games with a YouTube link plays by itself, silently on a loop, once it is on screen.
